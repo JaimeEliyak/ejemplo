@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telesecundarias — Sistema de Gestión</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav class="navbar">
+    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+    <a href="#" class="navbar-brand">
+      <div class="logo-icon">🏫</div>
+      <div>
+        <span>Telesecundarias</span>
+        <span class="brand-sub">Sistema de Gestión Escolar</span>
+      </div>
+    </a>
+
+    <div class="navbar-center">
+      <div class="navbar-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Buscar materias, alumnos, novedades…" />
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <button class="nav-btn" title="Notificaciones">
+        🔔
+        <span class="badge"></span>
+      </button>
+      <button class="nav-btn" title="Mensajes">💬</button>
+      <button class="nav-btn" title="Configuración">⚙️</button>
+      <div class="avatar" title="Mi perfil">AD</div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       SIDEBAR
+  ══════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Principal</div>
+      <button class="nav-item" data-page="dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">🏠</span> Dashboard
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Módulos</div>
+      <button class="nav-item" data-page="materias" onclick="navigate('materias')">
+        <span class="nav-icon">📚</span> Materias
+        <span class="nav-badge">8</span>
+      </button>
+      <button class="nav-item" data-page="accesos" onclick="navigate('accesos')">
+        <span class="nav-icon">🔐</span> Control de Accesos
+      </button>
+      <button class="nav-item" data-page="novedades" onclick="navigate('novedades')">
+        <span class="nav-icon">🔔</span> Novedades
+        <span class="nav-badge">6</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Gestión</div>
+      <button class="nav-item" onclick="alert('Módulo en desarrollo')">
+        <span class="nav-icon">👥</span> Alumnos
+      </button>
+      <button class="nav-item" onclick="alert('Módulo en desarrollo')">
+        <span class="nav-icon">📊</span> Calificaciones
+      </button>
+      <button class="nav-item" onclick="alert('Módulo en desarrollo')">
+        <span class="nav-icon">📅</span> Horarios
+      </button>
+      <button class="nav-item" onclick="alert('Módulo en desarrollo')">
+        <span class="nav-icon">📋</span> Asistencia
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Sistema</div>
+      <button class="nav-item" onclick="alert('Módulo en desarrollo')">
+        <span class="nav-icon">⚙️</span> Configuración
+      </button>
+      <button class="nav-item" onclick="alert('Módulo en desarrollo')">
+        <span class="nav-icon">❓</span> Ayuda
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════════════════════════════════
+       TOOLBAR
+  ══════════════════════════════════════════ -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span id="toolbar-title">🏠 Dashboard</span>
+    </div>
+    <div class="breadcrumb" style="margin-left:10px">
+      <span>Telesecundarias</span>
+      <span class="sep">/</span>
+      <span class="current" id="toolbar-crumb">Inicio</span>
+    </div>
+
+    <div class="toolbar-spacer"></div>
+
+    <div class="toolbar-actions">
+      <button class="btn btn-ghost btn-icon" title="Actualizar">🔄</button>
+      <button class="btn btn-ghost btn-icon" title="Filtrar">🔽</button>
+      <button class="btn btn-ghost btn-icon" title="Exportar">📤</button>
+      <button class="btn btn-primary" onclick="alert('Nueva entrada creada')">
+        ＋ Nuevo
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       CONTENIDO PRINCIPAL
+  ══════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ── DASHBOARD ── -->
+    <div id="page-dashboard" class="page active">
+
+      <div class="stats-row">
+        <div class="stat-card blue">
+          <div class="stat-icon blue">👥</div>
+          <div class="stat-value" data-count="342">0</div>
+          <div class="stat-label">Alumnos inscritos</div>
+          <div class="stat-change up">▲ +12 este bimestre</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon green">👨‍🏫</div>
+          <div class="stat-value" data-count="18">0</div>
+          <div class="stat-label">Docentes activos</div>
+          <div class="stat-change up">▲ +2 nuevos</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-icon amber">📚</div>
+          <div class="stat-value" data-count="8">0</div>
+          <div class="stat-label">Materias activas</div>
+          <div class="stat-change up">▲ Todos en curso</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon red">⚠️</div>
+          <div class="stat-value" data-count="7">0</div>
+          <div class="stat-label">Alertas pendientes</div>
+          <div class="stat-change down">▼ -3 desde ayer</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-title">Asistencia de hoy</div>
+          <div class="section-sub">Registro del día — lunes 9 de marzo de 2026</div>
+        </div>
+        <button class="btn btn-ghost" onclick="navigate('accesos')">Ver todo →</button>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card-header">
+          <strong style="font-size:.88rem">Últimos registros</strong>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              <th>Grado</th>
+              <th>Hora entrada</th>
+              <th>Estado</th>
+              <th>Materia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sofía González M.</td>
+              <td>1° A</td>
+              <td style="font-family:'DM Mono',monospace">07:48</td>
+              <td><span class="badge-status present">Presente</span></td>
+              <td>Matemáticas</td>
+            </tr>
+            <tr>
+              <td>Diego Martínez R.</td>
+              <td>2° B</td>
+              <td style="font-family:'DM Mono',monospace">08:05</td>
+              <td><span class="badge-status late">Tarde</span></td>
+              <td>Español</td>
+            </tr>
+            <tr>
+              <td>Valentina Cruz P.</td>
+              <td>3° A</td>
+              <td style="font-family:'DM Mono',monospace">07:52</td>
+              <td><span class="badge-status present">Presente</span></td>
+              <td>Ciencias</td>
+            </tr>
+            <tr>
+              <td>Luis Ortega V.</td>
+              <td>1° B</td>
+              <td style="font-family:'DM Mono',monospace">—</td>
+              <td><span class="badge-status absent">Ausente</span></td>
+              <td>Historia</td>
+            </tr>
+            <tr>
+              <td>Camila Reyes L.</td>
+              <td>2° A</td>
+              <td style="font-family:'DM Mono',monospace">07:40</td>
+              <td><span class="badge-status present">Presente</span></td>
+              <td>Geografía</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-title">Novedades recientes</div>
+        </div>
+        <button class="btn btn-ghost" onclick="navigate('novedades')">Ver todas →</button>
+      </div>
+
+      <div class="novedades-list" id="novedades-preview"></div>
+
+    </div>
+
+    <!-- ── MATERIAS ── -->
+    <div id="page-materias" class="page">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Materias del ciclo escolar</div>
+          <div class="section-sub">8 materias activas — Ciclo 2024–2025</div>
+        </div>
+        <button class="btn btn-accent" onclick="alert('Función: agregar materia')">＋ Nueva materia</button>
+      </div>
+      <div class="cards-grid" id="materias-grid"></div>
+    </div>
+
+    <!-- ── CONTROL DE ACCESOS ── -->
+    <div id="page-accesos" class="page">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Control de Accesos</div>
+          <div class="section-sub">Registro de entradas y salidas del personal</div>
+        </div>
+        <button class="btn btn-primary" onclick="alert('Registrando nuevo acceso...')">＋ Registrar acceso</button>
+      </div>
+
+      <div class="stats-row" style="margin-bottom:20px">
+        <div class="stat-card green">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-value" style="font-size:1.5rem">15</div>
+          <div class="stat-label">Entradas hoy</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon red">❌</div>
+          <div class="stat-value" style="font-size:1.5rem">3</div>
+          <div class="stat-label">Ausencias</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-icon amber">⏰</div>
+          <div class="stat-value" style="font-size:1.5rem">2</div>
+          <div class="stat-label">Tardanzas</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">Registros recientes</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px" id="accesos-grid"></div>
+    </div>
+
+    <!-- ── NOVEDADES ── -->
+    <div id="page-novedades" class="page">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Novedades y Avisos</div>
+          <div class="section-sub">Comunicados, eventos y alertas del centro escolar</div>
+        </div>
+        <button class="btn btn-primary" onclick="alert('Publicar nueva novedad')">＋ Publicar aviso</button>
+      </div>
+      <div class="novedades-list" id="novedades-list"></div>
+    </div>
+
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Preview novedades en dashboard (primeras 3)
+    document.addEventListener('DOMContentLoaded', () => {
+      const preview = document.getElementById('novedades-preview');
+      const novedadesData = [
+        { titulo:'Reunión de Consejo Técnico Escolar', desc:'Se realizará el próximo viernes 14 de marzo a las 9:00 hrs en el aula magna.', tag:'Evento', tagColor:'#1a3a5c', tagBg:'#e8f0ff', dot:'#1a3a5c', fecha:'Hace 2 horas', autor:'Dirección' },
+        { titulo:'Nuevo material didáctico disponible', desc:'Se han subido los materiales del bimestre 3 para Ciencias y Matemáticas.', tag:'Académico', tagColor:'#059669', tagBg:'#e6f7f1', dot:'#059669', fecha:'Hace 5 horas', autor:'Coord. Académica' },
+        { titulo:'Mantenimiento del sistema el sábado', desc:'El sistema estará fuera de servicio el sábado 15 de marzo de 22:00 a 02:00 hrs.', tag:'Sistema', tagColor:'#d97706', tagBg:'#fffbeb', dot:'#d97706', fecha:'Ayer 3:00 PM', autor:'Administración TI' },
+      ];
+      preview.innerHTML = novedadesData.map(n => `
+        <div class="novedad-item">
+          <div class="novedad-dot" style="background:${n.dot}"></div>
+          <div class="novedad-content">
+            <div class="novedad-title">${n.titulo}</div>
+            <div class="novedad-desc">${n.desc}</div>
+            <div class="novedad-meta">
+              <span>🕐 ${n.fecha}</span>
+              <span>👤 ${n.autor}</span>
+              <span class="novedad-tag" style="background:${n.tagBg}; color:${n.tagColor}">${n.tag}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
